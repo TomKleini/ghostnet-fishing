@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Geborgen melden')}"></head>
+<body>
+<nav th:replace="~{layout :: navigation}"></nav>
+
+<main class="inhalt">
+    <section class="karte">
+        <h1>Geborgen melden</h1>
+        <div th:replace="~{layout :: netzinfo}"></div>
+        <div th:if="${fehler}" class="meldung meldung-fehler" th:text="${fehler}"></div>
+
+        <form th:action="@{/netze/{id}/geborgen(id=${netz.id})}" method="post" class="formular" novalidate>
+            <label for="telefonnummer">Telefonnummer der bergenden Person *</label>
+            <input type="tel" id="telefonnummer" name="telefonnummer">
+
+            <p class="hinweis-klein">Nur die eingetragene bergende Person kann das Netz als geborgen melden.</p>
+
+            <button type="submit" class="button button-gross">Als geborgen melden</button>
+        </form>
+        <a th:href="@{/}" class="link-zurueck">Abbrechen</a>
+    </section>
+</main>
+</body>
+</html>

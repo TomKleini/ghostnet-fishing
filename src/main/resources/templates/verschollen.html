@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Verschollen melden')}"></head>
+<body>
+<nav th:replace="~{layout :: navigation}"></nav>
+
+<main class="inhalt">
+    <section class="karte">
+        <h1>Verschollen melden</h1>
+        <div th:replace="~{layout :: netzinfo}"></div>
+        <div th:if="${fehler}" class="meldung meldung-fehler" th:text="${fehler}"></div>
+
+        <form th:action="@{/netze/{id}/verschollen(id=${netz.id})}" th:object="${form}" method="post"
+              class="formular" novalidate>
+            <label for="name">Name *</label>
+            <input type="text" id="name" th:field="*{name}">
+            <p class="feldfehler" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+
+            <label for="telefonnummer">Telefonnummer *</label>
+            <input type="tel" id="telefonnummer" th:field="*{telefonnummer}">
+            <p class="feldfehler" th:if="${#fields.hasErrors('telefonnummer')}" th:errors="*{telefonnummer}"></p>
+
+            <p class="hinweis-klein">Verschollen melden ist nicht anonym möglich.</p>
+
+            <button type="submit" class="button button-gross button-warnung">Als verschollen melden</button>
+        </form>
+        <a th:href="@{/}" class="link-zurueck">Abbrechen</a>
+    </section>
+</main>
+</body>
+</html>

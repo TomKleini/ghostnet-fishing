@@ -14,5 +14,16 @@
         <a th:href="@{/netze/neu}">Netz melden</a>
     </div>
 </nav>
+
+<div th:fragment="netzinfo" class="info-box">
+    <strong th:text="'Netz Nr. ' + ${netz.id}"></strong><br>
+    <span th:text="'Position: ' + ${#numbers.formatDecimal(netz.breitengrad, 1, 4, 'POINT')} + ', '
+                   + ${#numbers.formatDecimal(netz.laengengrad, 1, 4, 'POINT')}"></span><br>
+    <span th:text="'Größe: ' + ${#numbers.formatDecimal(netz.geschaetzteGroesse, 1, 0, 'POINT')} + ' m² · Status: '
+                   + ${netz.status.bezeichnung}"></span>
+    <th:block th:if="${netz.bergendePerson != null}">
+        <br><span th:text="'Bergend: ' + ${netz.bergendePerson.name}"></span>
+    </th:block>
+</div>
 </body>
 </html>

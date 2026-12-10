@@ -210,3 +210,15 @@ h1 {
     font-size: 14px;
     line-height: 1.5;
 }
+
+.karte .meldung {
+    margin: 12px 0 0;
+}
+
+.link-zurueck {
+    display: block;
+    margin-top: 14px;
+    text-align: center;
+    font-size: 14px;
+    color: #495057;
+}
