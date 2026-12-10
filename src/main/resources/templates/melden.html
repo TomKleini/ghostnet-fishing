@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Netz melden')}"></head>
+<body>
+<nav th:replace="~{layout :: navigation}"></nav>
+
+<main class="inhalt">
+    <section class="karte">
+        <h1>Netz melden</h1>
+
+        <form th:action="@{/netze/neu}" th:object="${form}" method="post" class="formular" novalidate>
+            <label for="breitengrad">Breitengrad *</label>
+            <input type="number" step="any" id="breitengrad" th:field="*{breitengrad}" placeholder="z. B. 54.1000">
+            <p class="feldfehler" th:if="${#fields.hasErrors('breitengrad')}" th:errors="*{breitengrad}"></p>
+
+            <label for="laengengrad">Längengrad *</label>
+            <input type="number" step="any" id="laengengrad" th:field="*{laengengrad}" placeholder="z. B. 8.2000">
+            <p class="feldfehler" th:if="${#fields.hasErrors('laengengrad')}" th:errors="*{laengengrad}"></p>
+
+            <label for="geschaetzteGroesse">Geschätzte Größe in m² *</label>
+            <input type="number" step="any" id="geschaetzteGroesse" th:field="*{geschaetzteGroesse}" placeholder="z. B. 80">
+            <p class="feldfehler" th:if="${#fields.hasErrors('geschaetzteGroesse')}" th:errors="*{geschaetzteGroesse}"></p>
+
+            <label class="checkbox">
+                <input type="checkbox" id="anonym" th:field="*{anonym}">
+                anonym melden
+            </label>
+
+            <div id="kontaktdaten">
+                <label for="name">Name</label>
+                <input type="text" id="name" th:field="*{name}">
+
+                <label for="telefonnummer">Telefonnummer</label>
+                <input type="tel" id="telefonnummer" th:field="*{telefonnummer}">
+            </div>
+            <p class="feldfehler" th:if="${#fields.hasErrors('kontaktdatenVollstaendig')}"
+               th:errors="*{kontaktdatenVollstaendig}"></p>
+
+            <p class="hinweis-klein">Ohne Haken bei „anonym“ sind Name und Telefonnummer Pflicht.</p>
+
+            <button type="submit" class="button button-gross">Netz melden</button>
+        </form>
+    </section>
+</main>
+
+<script>
+    const anonym = document.getElementById('anonym');
+    const kontaktdaten = document.getElementById('kontaktdaten');
+    const aktualisieren = () => kontaktdaten.hidden = anonym.checked;
+    anonym.addEventListener('change', aktualisieren);
+    aktualisieren();
+</script>
+</body>
+</html>

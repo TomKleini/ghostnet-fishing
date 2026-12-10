@@ -140,3 +140,73 @@ h1 {
     border: 1px solid #f09595;
     color: #791f1f;
 }
+
+.karte {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 28px 32px;
+    background: #ffffff;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+}
+
+.formular label {
+    display: block;
+    margin: 16px 0 6px;
+    font-size: 14px;
+    color: #495057;
+}
+
+.formular input[type="number"],
+.formular input[type="text"],
+.formular input[type="tel"] {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #adb5bd;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.formular input:focus {
+    outline: 2px solid #5dcaa5;
+    border-color: #0f6e56;
+}
+
+.formular label.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #212529;
+}
+
+.feldfehler {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: #a32d2d;
+}
+
+.hinweis-klein {
+    margin: 16px 0;
+    font-size: 13px;
+    font-style: italic;
+    color: #6c757d;
+}
+
+.button-gross {
+    width: 100%;
+    margin: 8px 0 0;
+    padding: 11px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.info-box {
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    background: #e7f3f0;
+    border: 1px solid #9fd3c4;
+    border-radius: 6px;
+    color: #0b4d3d;
+    font-size: 14px;
+    line-height: 1.5;
+}
