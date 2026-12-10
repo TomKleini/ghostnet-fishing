@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titel)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titel} + ' – Ghost Net Fishing'">Ghost Net Fishing</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav th:fragment="navigation" class="navigation">
+    <a th:href="@{/}" class="marke">Ghost Net Fishing</a>
+    <div class="links">
+        <a th:href="@{/}">Übersicht</a>
+        <a th:href="@{/netze/neu}">Netz melden</a>
+    </div>
+</nav>
+</body>
+</html>

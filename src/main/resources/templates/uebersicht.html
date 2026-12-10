@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Übersicht')}"></head>
+<body>
+<nav th:replace="~{layout :: navigation}"></nav>
+
+<main class="inhalt">
+    <div th:if="${erfolg}" class="meldung meldung-erfolg" th:text="${erfolg}"></div>
+
+    <h1>Offene Geisternetze</h1>
+
+    <p th:if="${netze.isEmpty()}" class="hinweis">Zurzeit sind keine offenen Geisternetze gemeldet.</p>
+
+    <table th:unless="${netze.isEmpty()}" class="tabelle">
+        <thead>
+        <tr>
+            <th>Nr.</th>
+            <th>Breitengrad</th>
+            <th>Längengrad</th>
+            <th>Größe (m²)</th>
+            <th>Status</th>
+            <th>Bergende Person</th>
+            <th>Aktionen</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="netz : ${netze}">
+            <td th:text="${netz.id}"></td>
+            <td th:text="${#numbers.formatDecimal(netz.breitengrad, 1, 4, 'POINT')}"></td>
+            <td th:text="${#numbers.formatDecimal(netz.laengengrad, 1, 4, 'POINT')}"></td>
+            <td th:text="${#numbers.formatDecimal(netz.geschaetzteGroesse, 1, 0, 'POINT')}"></td>
+            <td>
+                <span class="status"
+                      th:classappend="${'status-' + #strings.toLowerCase(netz.status.name())}"
+                      th:text="${netz.status.bezeichnung}"></span>
+            </td>
+            <td th:text="${netz.bergendePerson != null} ? ${netz.bergendePerson.name} : '–'"></td>
+            <td class="aktionen">
+                <a th:if="${netz.status.name() == 'GEMELDET'}"
+                   th:href="@{/netze/{id}/bergen(id=${netz.id})}" class="button">Übernehmen</a>
+                <a th:if="${netz.status.name() == 'BERGUNG_BEVORSTEHEND'}"
+                   th:href="@{/netze/{id}/geborgen(id=${netz.id})}" class="button">Geborgen</a>
+                <a th:href="@{/netze/{id}/verschollen(id=${netz.id})}" class="button button-warnung">Verschollen</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
